@@ -1,768 +1,480 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <title>Pirateninseln: Lesephasen & Lesearten</title>
-  <style>
-    /* ===== Grundlayout & Meer-Hintergrund ===== */
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background: linear-gradient(to bottom, #b3e5fc 0%, #4fc3f7 35%, #0288d1 100%);
-      background-attachment: fixed;
-      color: #212121;
-    }
+<meta charset="UTF-8">
+<title>Pirateninseln – Lesephasen & Lesearten</title>
 
-    header {
-      padding: 20px;
-      text-align: center;
-      background: rgba(0, 0, 0, 0.4);
-      color: #ffffff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-    }
+<style>
+/* ===== Hintergrund ===== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom, #b3e5fc 0%, #4fc3f7 40%, #0288d1 100%);
+  background-attachment: fixed;
+  color: #212121;
+}
 
-    header h1 {
-      margin: 0;
-      font-size: 1.9rem;
-    }
+/* ===== Header ===== */
+header {
+  padding: 20px;
+  text-align: center;
+  background: rgba(0,0,0,0.4);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
 
-    header p {
-      margin: 5px 0 0;
-      font-size: 0.95rem;
-    }
+/* ===== Panels ===== */
+.panel {
+  max-width: 900px;
+  margin: 30px auto;
+  background: rgba(255,255,255,0.95);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+}
 
-    /* ===== Boxen (Login, Level, Spiel) ===== */
-    .panel {
-      max-width: 800px;
-      margin: 25px auto;
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.4);
-    }
+.hidden { display: none; }
 
-    .hidden {
-      display: none;
-    }
+/* ===== Buttons ===== */
+.btn {
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: #ffca28;
+  color: #4e342e;
+  font-weight: bold;
+  margin-top: 10px;
+}
+.btn:hover { background: #ffb300; }
+.btn.full { width: 100%; }
 
-    .panel h2 {
-      margin-top: 0;
-      text-align: center;
-    }
+/* ===== Inputs ===== */
+input {
+  padding: 8px;
+  width: 100%;
+  border: 1px solid #90a4ae;
+  border-radius: 6px;
+  margin-top: 5px;
+}
 
-    /* ===== Buttons & Inputs ===== */
-    .btn {
-      margin-top: 12px;
-      padding: 8px 14px;
-      font-size: 0.9rem;
-      border-radius: 6px;
-      border: none;
-      cursor: pointer;
-      background-color: #ffca28;
-      color: #4e342e;
-      font-weight: bold;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-      transition: background-color 0.15s, transform 0.1s, box-shadow 0.1s;
-    }
+/* ===== Karten oben ===== */
+.tasks-container {
+  margin: 0 auto;
+  width: 70%;
+  background: rgba(255,255,255,0.95);
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+  max-height: 350px;
+  overflow-y: auto;
+  text-align: center;
+}
 
-    .btn.full-width {
-      width: 100%;
-    }
+.task-card {
+  background: #fffde7;
+  border: 1px solid #fbc02d;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  color: #000;
+  cursor: grab;
+  text-align: left;
+}
 
-    .btn:hover {
-      background-color: #ffb300;
-      transform: translateY(-1px);
-      box-shadow: 0 3px 6px rgba(0,0,0,0.4);
-    }
+.task-card.correct { background: #e8f5e9; border-color: #2e7d32; }
+.task-card.incorrect { background: #ffebee; border-color: #c62828; }
 
-    .btn:active {
-      background-color: #ffa000;
-      transform: translateY(0);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-    }
+/* ===== Inseln unten ===== */
+.islands-container {
+  margin-top: 30px;
+}
 
-    input[type="text"] {
-      padding: 6px 8px;
-      font-size: 0.9rem;
-      border-radius: 5px;
-      border: 1px solid #90a4ae;
-      width: 100%;
-      box-sizing: border-box;
-      margin-top: 4px;
-    }
+.islands-row {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
 
-    label {
-      font-size: 0.9rem;
-    }
+.island {
+  flex: 1 1 28%;
+  min-width: 260px;
+  background: #ffecb3;
+  border-radius: 40px;
+  border: 3px solid #ffb300;
+  text-align: center;
+  padding: 15px;
+  box-shadow: 0 3px 7px rgba(0,0,0,0.4);
+  color: black;
+}
 
-    #login-error {
-      margin-top: 8px;
-      color: #b71c1c;
-      font-size: 0.85rem;
-      min-height: 1em;
-    }
+.icon-row {
+  font-size: 1.8rem;
+}
 
-    /* ===== Spiel-Layout (Inseln & Schiff) ===== */
-    main {
-      display: flex;
-      flex-direction: row;
-      gap: 20px;
-      padding: 10px;
-      box-sizing: border-box;
-    }
+.dropzone {
+  min-height: 120px;
+  background: rgba(255,255,255,0.8);
+  border: 2px dashed #8d6e63;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 10px;
+}
 
-    .tasks-container {
-      width: 35%;
-      max-width: 360px;
-      background: rgba(13, 71, 161, 0.9);
-      border-radius: 15px;
-      padding: 15px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.4);
-      overflow-y: auto;
-      max-height: calc(100vh - 200px);
-      color: #e3f2fd;
-      position: relative;
-    }
+.dropzone.over {
+  background: #ffecb3;
+  border-color: #ff9800;
+  transform: scale(1.02);
+}
 
-    .tasks-container::before {
-      content: "⛵";
-      position: absolute;
-      top: -18px;
-      left: 15px;
-      font-size: 30px;
-    }
+/* ===== Feedback ===== */
+.feedback-container {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.95);
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+}
 
-    .tasks-container h3,
-    .tasks-container p {
-      color: #000;
-    }
+.feedback-text {
+  font-size: 1rem;
+  min-height: 22px;
+}
 
-    .tasks-container h3 {
-      margin-top: 0;
-      font-size: 1.2rem;
-      text-align: center;
-    }
+.results {
+  font-weight: bold;
+  margin-top: 10px;
+}
 
-    .tasks-container p {
-      font-size: 0.9rem;
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .task-card {
-      background-color: #fffde7;
-      border: 1px solid #fbc02d;
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 10px;
-      cursor: grab;
-      font-size: 0.9rem;
-      line-height: 1.3;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.4);
-      transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
-      color: #000; /* gut lesbar */
-    }
-
-    .task-card:active {
-      cursor: grabbing;
-      transform: scale(1.03);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
-    }
-
-    .task-card.correct {
-      background-color: #e8f5e9;
-      border-color: #2e7d32;
-      color: #1b5e20;
-    }
-
-    .task-card.incorrect {
-      background-color: #ffebee;
-      border-color: #c62828;
-      color: #b71c1c;
-    }
-
-    .islands-container {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .islands-row {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .island {
-      flex: 1 1 30%;
-      min-width: 240px;
-      border-radius: 60% 55% 50% 50%;
-      padding: 18px 14px 35px 14px;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.45);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      border: 3px solid rgba(121, 85, 72, 0.7);
-      color: #000;
-    }
-
-    .island::after {
-      content: "";
-      position: absolute;
-      bottom: -10px;
-      left: -5%;
-      width: 110%;
-      height: 25px;
-      background: radial-gradient(circle at 10% 50%, #e1f5fe 10%, transparent 11%),
-                  radial-gradient(circle at 30% 50%, #e1f5fe 10%, transparent 11%),
-                  radial-gradient(circle at 50% 50%, #e1f5fe 10%, transparent 11%),
-                  radial-gradient(circle at 70% 50%, #e1f5fe 10%, transparent 11%),
-                  radial-gradient(circle at 90% 50%, #e1f5fe 10%, transparent 11%);
-      opacity: 0.8;
-    }
-
-    .island h3 {
-      margin-top: 0;
-      font-size: 1.15rem;
-    }
-
-    .island p.label {
-      margin: 0 0 10px;
-      font-size: 0.85rem;
-      font-style: italic;
-      color: #4e342e;
-    }
-
-    .island.pre   { background: radial-gradient(circle at 30% 10%, #fff9c4 5%, #ffe082 35%, #ffca28 70%); }
-    .island.while { background: radial-gradient(circle at 70% 0%,  #fff9c4 5%, #ffd54f 30%, #ffb300 70%); }
-    .island.post  { background: radial-gradient(circle at 50% 0%,  #ffe0b2 5%, #ffb74d 30%, #fb8c00 70%); }
-
-    .island.scan  { background: radial-gradient(circle at 20% 0%, #fff9c4 5%, #ffe082 35%, #ffca28 70%); }
-    .island.skim  { background: radial-gradient(circle at 60% 0%, #e3f2fd 5%, #bbdefb 35%, #64b5f6 70%); }
-    .island.detail{ background: radial-gradient(circle at 50% 0%, #ffe0b2 5%, #ffb74d 35%, #fb8c00 70%); }
-
-    .icon-row {
-      font-size: 1.6rem;
-      margin-bottom: 4px;
-    }
-
-    .dropzone {
-      min-height: 120px;
-      padding: 8px;
-      border: 2px dashed rgba(121, 85, 72, 0.7);
-      border-radius: 10px;
-      background-color: rgba(255, 255, 255, 0.75);
-      transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
-    }
-
-    .dropzone.over {
-      background-color: #fff3e0;
-      border-color: #fb8c00;
-      transform: scale(1.02);
-    }
-
-    .feedback-container {
-      margin-top: 10px;
-      padding: 10px 15px;
-      background-color: rgba(255,255,255,0.95);
-      border-radius: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
-      font-size: 0.95rem;
-      color: #000;
-    }
-
-    .feedback-text {
-      min-height: 1.2rem;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-    }
-
-    .results {
-      margin-top: 6px;
-      font-weight: bold;
-    }
-
-    .timer-display {
-      font-weight: bold;
-      margin-top: 4px;
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 900px) {
-      main {
-        flex-direction: column;
-      }
-      .tasks-container {
-        width: 100%;
-        max-width: 100%;
-      }
-      .islands-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .island {
-        border-radius: 25px;
-      }
-    }
-  </style>
+.timer-display {
+  margin-top: 5px;
+  font-weight: bold;
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>Pirateninseln: Lesephasen & Lesearten</h1>
-    <p>Gib den Code <strong>LESEN</strong> ein, wähle ein Level und ordne die Aktivitäten den passenden Inseln zu.</p>
-  </header>
 
-  <!-- LOGIN -->
-  <section id="login-panel" class="panel">
-    <h2>Log-in</h2>
-    <p style="text-align:center;font-size:0.9rem;">
-      Code: <strong>LESEN</strong> &nbsp; | &nbsp; danach kannst du ein Level wählen.
-    </p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;">
-      <div>
-        <label for="code-input">Code</label>
-        <input id="code-input" type="text" placeholder="Code eingeben (LESEN)">
+<header>
+  <h1>Pirateninseln – Lesephasen & Lesearten</h1>
+  <p>Logge dich ein, wähle ein Level, ziehe die Kärtchen oben auf die Inseln unten.</p>
+</header>
+
+<!-- ========== LOGIN ========== -->
+<section id="login-panel" class="panel">
+  <h2>Login</h2>
+
+  <label>Code</label>
+  <input id="codeInput" placeholder="LESEN">
+
+  <br><br>
+
+  <label>Nickname</label>
+  <input id="nameInput" placeholder="z.B. Captain Turtle">
+
+  <p id="loginError" style="color:red;min-height:20px;"></p>
+
+  <button id="loginBtn" class="btn full">Level wählen</button>
+</section>
+
+<!-- ========== LEVEL AUSWAHL ========== -->
+<section id="levelSelect" class="panel hidden">
+  <h2>Level wählen</h2>
+  <button id="level1Btn" class="btn full">Level 1 – Pre / While / Post</button>
+  <button id="level2Btn" class="btn full">Level 2 – Scanning / Skimming / Intensiv</button>
+</section>
+
+<!-- ==================== LEVEL 1 ==================== -->
+<section id="level1" class="panel hidden">
+  <h2>Level 1 – Pre / While / Post</h2>
+
+  <main>
+    <!-- Karten oben -->
+    <section class="tasks-container">
+      <h3>Aktivitäten an Bord</h3>
+      <p>Ziehe die Kärtchen auf die richtigen Inseln unten.</p>
+
+      <!-- PRE -->
+      <div class="task-card" id="l1-1" draggable="true" data-group="pre">Sag den Inhalt anhand von Wörtern voraus.</div>
+      <div class="task-card" id="l1-2" draggable="true" data-group="pre">Sag Antworten auf Fragen voraus.</div>
+      <div class="task-card" id="l1-3" draggable="true" data-group="pre">Erstelle eine Mindmap.</div>
+
+      <!-- WHILE -->
+      <div class="task-card" id="l1-4" draggable="true" data-group="while">Lese und zeichne.</div>
+      <div class="task-card" id="l1-5" draggable="true" data-group="while">Vervollständige eine Tabelle.</div>
+      <div class="task-card" id="l1-6" draggable="true" data-group="while">Hake Aussagen ab.</div>
+      <div class="task-card" id="l1-7" draggable="true" data-group="while">Ordne Bilder zu.</div>
+      <div class="task-card" id="l1-8" draggable="true" data-group="while">Bringe Bilder in Reihenfolge.</div>
+      <div class="task-card" id="l1-9" draggable="true" data-group="while">Finde Fehler.</div>
+      <div class="task-card" id="l1-10" draggable="true" data-group="while">Gib Ja/Nein-Antworten.</div>
+      <div class="task-card" id="l1-11" draggable="true" data-group="while">Beantworte Multiple-Choice-Fragen.</div>
+      <div class="task-card" id="l1-12" draggable="true" data-group="while">Beantworte Verständnisfragen.</div>
+      <div class="task-card" id="l1-13" draggable="true" data-group="while">Fülle Lücken.</div>
+      <div class="task-card" id="l1-14" draggable="true" data-group="while">Spiele nach.</div>
+      <div class="task-card" id="l1-15" draggable="true" data-group="while">Nutze den Hörtext.</div>
+
+      <!-- POST -->
+      <div class="task-card" id="l1-16" draggable="true" data-group="post">Recherchiere weiter.</div>
+      <div class="task-card" id="l1-17" draggable="true" data-group="post">Schreibe eine Antwort.</div>
+      <div class="task-card" id="l1-18" draggable="true" data-group="post">Schreibe eine Geschichte oder ein Rollenspiel.</div>
+      <div class="task-card" id="l1-19" draggable="true" data-group="post">Schreibe einen Jazz-Chant.</div>
+    </section>
+
+    <!-- Inseln unten -->
+    <section class="islands-container">
+      <div class="islands-row">
+        <article class="island">
+          <div class="icon-row">🌴🐢🌴</div>
+          <h3>Pre-Reading</h3>
+          <div class="dropzone" data-target-group="pre"></div>
+        </article>
+
+        <article class="island">
+          <div class="icon-row">🧭💰🐦</div>
+          <h3>While-Reading</h3>
+          <div class="dropzone" data-target-group="while"></div>
+        </article>
+
+        <article class="island">
+          <div class="icon-row">🌋⛰️🌋</div>
+          <h3>Post-Reading</h3>
+          <div class="dropzone" data-target-group="post"></div>
+        </article>
       </div>
-      <div>
-        <label for="name-input">Nickname</label>
-        <input id="name-input" type="text" placeholder="z.B. Captain Schildkröte">
+
+      <div class="feedback-container">
+        <div id="feedback1" class="feedback-text">
+          Ordne die Aktivitäten den passenden Phasen zu.
+        </div>
+        <button id="eval1Btn" class="btn">Auswertung anzeigen</button>
+        <div id="timer1" class="timer-display"></div>
+        <div id="result1" class="results"></div>
       </div>
-    </div>
-    <button class="btn full-width" type="button" onclick="handleLogin()">Level wählen</button>
-    <div id="login-error"></div>
-  </section>
+    </section>
+  </main>
+</section>
 
-  <!-- LEVEL-AUSWAHL -->
-  <section id="level-panel" class="panel hidden">
-    <h2>Wähle dein Level</h2>
-    <p>Du kannst zuerst Level 1 (Lesephasen) und danach Level 2 (Lesearten) spielen.</p>
-    <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
-      <button class="btn" type="button" onclick="startLevel(1)">Level 1: Pre-, While- und Post-Reading</button>
-      <button class="btn" type="button" onclick="startLevel(2)">Level 2: Scanning, Skimming, Intensives Lesen</button>
-    </div>
-  </section>
+<!-- ==================== LEVEL 2 ==================== -->
+<section id="level2" class="panel hidden">
+  <h2>Level 2 – Scanning / Skimming / Intensives Lesen</h2>
 
-  <!-- LEVEL 1: LESEPHASEN -->
-  <section id="level1-panel" class="panel hidden">
-    <h2>Level 1 – Pre-, While- und Post-Reading</h2>
-    <main>
-      <!-- Karten -->
-      <section class="tasks-container">
-        <h3>Aktivitäten an Bord</h3>
-        <p>Ordne die Aktivitäten der richtigen Lesephase zu.</p>
+  <main>
+    <!-- Karten oben -->
+    <section class="tasks-container">
+      <h3>Aktivitäten an Bord</h3>
+      <p>Ziehe die Kärtchen auf die passenden Lesearten unten.</p>
 
-        <!-- PRE -->
-        <div class="task-card task-card-l1" id="l1-task1" draggable="true" data-group="pre">
-          Schau dir Bilder an, sprich über sie und sag deren Inhalt voraus.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task2" draggable="true" data-group="pre">
-          Sag den Inhalt anhand der Wörter im Text voraus.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task3" draggable="true" data-group="pre">
-          Sag die Antworten auf Fragen voraus.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task4" draggable="true" data-group="pre">
-          Erstelle eine Mindmap mit Vokabeln, die zum Thema passen.
-        </div>
+      <!-- SCANNING -->
+      <div class="task-card" id="l2-1" draggable="true" data-group="scan">Finde Infos und setze Häkchen.</div>
+      <div class="task-card" id="l2-2" draggable="true" data-group="scan">Beantworte konkrete Ja/Nein-Fragen.</div>
+      <div class="task-card" id="l2-3" draggable="true" data-group="scan">Detailbezogene MC-Fragen.</div>
 
-        <!-- WHILE -->
-        <div class="task-card task-card-l1" id="l1-task5" draggable="true" data-group="while">
-          Lese und zeichne.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task6" draggable="true" data-group="while">
-          Lese und vervollständige eine Karte / ein Bild / eine Tabelle.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task7" draggable="true" data-group="while">
-          Lese und hake Antworten in einer Liste an.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task8" draggable="true" data-group="while">
-          Lese und ordne Bilder dem Text zu.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task9" draggable="true" data-group="while">
-          Lese und bringe Bilder / Gegenstände in die richtige Reihenfolge.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task10" draggable="true" data-group="while">
-          Lese und finde Fehler im Bild / im Text.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task11" draggable="true" data-group="while">
-          Lese und gib Ja/Nein-Antworten.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task12" draggable="true" data-group="while">
-          Lese und beantworte Multiple-Choice-Fragen.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task13" draggable="true" data-group="while">
-          Lese und beantworte Verständnisfragen.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task14" draggable="true" data-group="while">
-          Lese und fülle die Lücken aus.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task15" draggable="true" data-group="while">
-          Lese und spiele nach.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task16" draggable="true" data-group="while">
-          Nutze den Hörtext, um dich auf bestimmte Sprachpunkte zu konzentrieren.
-        </div>
+      <!-- SKIMMING -->
+      <div class="task-card" id="l2-4" draggable="true" data-group="skim">Ordne Bilder den Abschnitten zu.</div>
+      <div class="task-card" id="l2-5" draggable="true" data-group="skim">Bringe Bilder in Reihenfolge.</div>
+      <div class="task-card" id="l2-6" draggable="true" data-group="skim">Wähle die passende Überschrift.</div>
 
-        <!-- POST -->
-        <div class="task-card task-card-l1" id="l1-task17" draggable="true" data-group="post">
-          Nutze den Lesetext als Ausgangspunkt für weitere Recherchen.
+      <!-- DETAILLESEN -->
+      <div class="task-card" id="l2-7" draggable="true" data-group="detail">Zeichne die Szene detailliert.</div>
+      <div class="task-card" id="l2-8" draggable="true" data-group="detail">Vervollständige die Tabelle.</div>
+      <div class="task-card" id="l2-9" draggable="true" data-group="detail">Finde Fehler.</div>
+      <div class="task-card" id="l2-10" draggable="true" data-group="detail">Vertiefte Verständnisfragen.</div>
+      <div class="task-card" id="l2-11" draggable="true" data-group="detail">Lückentext lösen.</div>
+      <div class="task-card" id="l2-12" draggable="true" data-group="detail">Grammatik-/Wortschatzformen finden.</div>
+    </section>
+
+    <!-- Inseln unten -->
+    <section class="islands-container">
+      <div class="islands-row">
+        <article class="island">
+          <div class="icon-row">🔍📌</div>
+          <h3>Scanning</h3>
+          <div class="dropzone" data-target-group="scan"></div>
+        </article>
+
+        <article class="island">
+          <div class="icon-row">🌊📜</div>
+          <h3>Skimming</h3>
+          <div class="dropzone" data-target-group="skim"></div>
+        </article>
+
+        <article class="island">
+          <div class="icon-row">🔎📖</div>
+          <h3>Intensives Lesen</h3>
+          <div class="dropzone" data-target-group="detail"></div>
+        </article>
+      </div>
+
+      <div class="feedback-container">
+        <div id="feedback2" class="feedback-text">
+          Ordne die Aktivitäten den Lesearten zu.
         </div>
-        <div class="task-card task-card-l1" id="l1-task18" draggable="true" data-group="post">
-          Schreibe eine Antwort.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task19" draggable="true" data-group="post">
-          Schreibe ein Rollenspiel, eine Geschichte, ein Lied oder eine Bildergeschichte.
-        </div>
-        <div class="task-card task-card-l1" id="l1-task20" draggable="true" data-group="post">
-          Lese den Text und schreibe einen Jazz-Chant dazu.
-        </div>
-      </section>
+        <button id="eval2Btn" class="btn">Auswertung anzeigen</button>
+        <div id="timer2" class="timer-display"></div>
+        <div id="result2" class="results"></div>
+      </div>
+    </section>
+  </main>
+</section>
 
-      <!-- Inseln -->
-      <section class="islands-container">
-        <div class="islands-row">
-          <article class="island pre">
-            <div class="icon-row">🌴🐢🌴</div>
-            <h3>Pre-Reading</h3>
-            <p class="label">Vor dem Lesen: Vorwissen aktivieren, Neugier wecken.</p>
-            <div class="dropzone dropzone-l1"
-                 data-target-group="pre"
-                 ondragover="allowDrop(event)"
-                 ondragleave="handleDragLeave(event)"
-                 ondrop="handleDrop(event)">
-            </div>
-          </article>
+<script>
+let startTime = null;
+let timerInterval = null;
+let currentLevel = null;
 
-          <article class="island while">
-            <div class="icon-row">🧭💰💰🐦</div>
-            <h3>While-Reading</h3>
-            <p class="label">Während des Lesens: Verstehen sichern, Schätze heben.</p>
-            <div class="dropzone dropzone-l1"
-                 data-target-group="while"
-                 ondragover="allowDrop(event)"
-                 ondragleave="handleDragLeave(event)"
-                 ondrop="handleDrop(event)">
-            </div>
-          </article>
+// wird beim Laden der Seite ausgeführt
+document.addEventListener('DOMContentLoaded', () => {
+  // Login
+  document.getElementById('loginBtn').addEventListener('click', login);
+  // Levelwahl
+  document.getElementById('level1Btn').addEventListener('click', () => startLevel(1));
+  document.getElementById('level2Btn').addEventListener('click', () => startLevel(2));
+  // Auswertung
+  document.getElementById('eval1Btn').addEventListener('click', () => evaluate(1));
+  document.getElementById('eval2Btn').addEventListener('click', () => evaluate(2));
+  // Drag & Drop
+  initDrag();
+  initDropzones();
+});
 
-          <article class="island post">
-            <div class="icon-row">⛰️🌋⛰️</div>
-            <h3>Post-Reading</h3>
-            <p class="label">Nach dem Lesen: Weiterdenken, kreativ werden.</p>
-            <div class="dropzone dropzone-l1"
-                 data-target-group="post"
-                 ondragover="allowDrop(event)"
-                 ondragleave="handleDragLeave(event)"
-                 ondrop="handleDrop(event)">
-            </div>
-          </article>
-        </div>
+/* LOGIN */
+function login() {
+  const code = document.getElementById("codeInput").value.trim().toUpperCase();
+  const name = document.getElementById("nameInput").value.trim();
+  const error = document.getElementById("loginError");
 
-        <div class="feedback-container">
-          <div id="feedback-l1" class="feedback-text">
-            Ziehe alle Kärtchen auf die Inseln. Klicke am Ende auf „Auswertung anzeigen“.
-          </div>
-          <button class="btn" type="button" onclick="showResults(1)">Auswertung anzeigen</button>
-          <div id="timer-l1" class="timer-display"></div>
-          <div id="results-l1" class="results"></div>
-        </div>
-      </section>
-    </main>
-  </section>
+  if (code !== "LESEN") {
+    error.textContent = "Falscher Code!";
+    return;
+  }
+  if (!name) {
+    error.textContent = "Bitte Nickname eingeben.";
+    return;
+  }
 
-  <!-- LEVEL 2: LESEARTEN -->
-  <section id="level2-panel" class="panel hidden">
-    <h2>Level 2 – Scanning, Skimming, Intensives Lesen</h2>
-    <main>
-      <!-- Karten -->
-      <section class="tasks-container">
-        <h3>Aktivitäten an Bord</h3>
-        <p>Ordne die Aktivitäten den Lesearten zu.</p>
+  document.getElementById("login-panel").classList.add("hidden");
+  document.getElementById("levelSelect").classList.remove("hidden");
+}
 
-        <!-- SCANNING -->
-        <div class="task-card task-card-l2" id="l2-task1" draggable="true" data-group="scan">
-          Lies den Text und setze Häkchen bei den Aussagen, die genau so im Text stehen.
-        </div>
-        <div class="task-card task-card-l2" id="l2-task2" draggable="true" data-group="scan">
-          Lies den Text und gib Ja/Nein-Antworten zu ganz konkreten Aussagen.
-        </div>
-        <div class="task-card task-card-l2" id="l2-task3" draggable="true" data-group="scan">
-          Lies den Text und beantworte Multiple-Choice-Fragen zu klaren Detailinformationen.
-        </div>
+/* LEVEL STARTEN */
+function startLevel(n) {
+  currentLevel = n;
+  document.getElementById("levelSelect").classList.add("hidden");
+  document.getElementById("level1").classList.add("hidden");
+  document.getElementById("level2").classList.add("hidden");
 
-        <!-- SKIMMING -->
-        <div class="task-card task-card-l2" id="l2-task4" draggable="true" data-group="skim">
-          Lies den Text einmal durch und ordne die Bilder den passenden Textabschnitten zu.
-        </div>
-        <div class="task-card task-card-l2" id="l2-task5" draggable="true" data-group="skim">
-          Lies den Text schnell und bringe die Bilder oder Gegenstände in die richtige Reihenfolge der Geschichte.
-        </div>
-        <div class="task-card task-card-l2" id="l2-task6" draggable="true" data-group="skim">
-          Lies den Text und wähle die passende Überschrift für den ganzen Text.
-        </div>
+  if (n === 1) document.getElementById("level1").classList.remove("hidden");
+  if (n === 2) document.getElementById("level2").classList.remove("hidden");
 
-        <!-- INTENSIV -->
-        <div class="task-card task-card-l2" id="l2-task7" draggable="true" data-group="detail">
-          Lies den Text genau und zeichne die beschriebene Szene mit allen wichtigen Details.
-        </div>
-        <div class="task-card task-card-l2" id="l2-task8" draggable="true" data-group="detail">
-          Lies den Text genau und vervollständige eine Karte, ein Bild oder eine Tabelle mit allen fehlenden Informationen.
-        </div>
-        <div class="task-card task-card-l2" id="l2-task9" draggable="true" data-group="detail">
-          Lies den Text sorgfältig und finde Fehler im Bild oder im Text.
-        </div>
-        <div class="task-card task-card-l2" id="l2-task10" draggable="true" data-group="detail">
-          Lies den Text genau und beantworte vertiefende Verständnisfragen (z.B. Warum? Wie?).
-        </div>
-        <div class="task-card task-card-l2" id="l2-task11" draggable="true" data-group="detail">
-          Lies den Text genau und fülle die Lücken mit passenden Wörtern aus dem Text.
-        </div>
-        <div class="task-card task-card-l2" id="l2-task12" draggable="true" data-group="detail">
-          Nutze den Hör- oder Lesetext, um gezielt Wortschatz oder Grammatikformen zu finden und zu markieren.
-        </div>
-      </section>
+  shuffle(n);
+  startTime = Date.now();
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(updateTimer, 1000);
+}
 
-      <!-- Inseln -->
-      <section class="islands-container">
-        <div class="islands-row">
-          <article class="island scan">
-            <div class="icon-row">🔍📌</div>
-            <h3>Gezieltes Lesen</h3>
-            <p class="label">Scanning: nach ganz bestimmten Infos suchen.</p>
-            <div class="dropzone dropzone-l2"
-                 data-target-group="scan"
-                 ondragover="allowDrop(event)"
-                 ondragleave="handleDragLeave(event)"
-                 ondrop="handleDrop(event)">
-            </div>
-          </article>
+/* TIMER */
+function updateTimer() {
+  if (!startTime) return;
+  const now = Date.now();
+  const sec = Math.floor((now - startTime) / 1000);
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  const t = m + ":" + s.toString().padStart(2, "0");
 
-          <article class="island skim">
-            <div class="icon-row">🌊📜</div>
-            <h3>Globales Lesen</h3>
-            <p class="label">Skimming: Hauptidee und groben Verlauf erkennen.</p>
-            <div class="dropzone dropzone-l2"
-                 data-target-group="skim"
-                 ondragover="allowDrop(event)"
-                 ondragleave="handleDragLeave(event)"
-                 ondrop="handleDrop(event)">
-            </div>
-          </article>
+  if (currentLevel === 1)
+    document.getElementById("timer1").textContent = "Spielzeit: " + t;
+  if (currentLevel === 2)
+    document.getElementById("timer2").textContent = "Spielzeit: " + t;
+}
 
-          <article class="island detail">
-            <div class="icon-row">🔎📖</div>
-            <h3>Detailliertes Lesen</h3>
-            <p class="label">Intensives Lesen: genaues, gründliches Verstehen.</p>
-            <div class="dropzone dropzone-l2"
-                 data-target-group="detail"
-                 ondragover="allowDrop(event)"
-                 ondragleave="handleDragLeave(event)"
-                 ondrop="handleDrop(event)">
-            </div>
-          </article>
-        </div>
+/* DRAG & DROP – Karten */
+function initDrag() {
+  document.querySelectorAll('.task-card').forEach(card => {
+    if (!card.id) card.id = 'card-' + Math.random().toString(36).slice(2);
+    card.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text/plain', card.id);
+    });
+  });
+}
 
-        <div class="feedback-container">
-          <div id="feedback-l2" class="feedback-text">
-            Ziehe alle Kärtchen auf die Inseln. Klicke am Ende auf „Auswertung anzeigen“.
-          </div>
-          <button class="btn" type="button" onclick="showResults(2)">Auswertung anzeigen</button>
-          <div id="timer-l2" class="timer-display"></div>
-          <div id="results-l2" class="results"></div>
-        </div>
-      </section>
-    </main>
-  </section>
-
-  <script>
-    let playerName = "";
-    let currentLevel = null;
-    let startTime = null;
-    let timerInterval = null;
-    const targetPercentage = 90;
-
-    /* ========== LOGIN ========== */
-    function handleLogin() {
-      const code = document.getElementById('code-input').value.trim().toUpperCase();
-      const name = document.getElementById('name-input').value.trim();
-      const errorEl = document.getElementById('login-error');
-      errorEl.textContent = "";
-
-      if (code !== "LESEN") {
-        errorEl.textContent = "Falscher Code. Tipp: Er lautet LESEN.";
-        return;
-      }
-      if (!name) {
-        errorEl.textContent = "Bitte gib einen Nickname ein.";
-        return;
-      }
-
-      playerName = name;
-      document.getElementById('login-panel').classList.add('hidden');
-      document.getElementById('level-panel').classList.remove('hidden');
-    }
-
-    /* ========== LEVEL STARTEN ========== */
-    function startLevel(level) {
-      currentLevel = level;
-      startTime = Date.now();
-
-      // Panels umschalten
-      document.getElementById('level-panel').classList.add('hidden');
-      document.getElementById('level1-panel').classList.add('hidden');
-      document.getElementById('level2-panel').classList.add('hidden');
-
-      if (level === 1) {
-        document.getElementById('level1-panel').classList.remove('hidden');
-        document.getElementById('feedback-l1').textContent =
-          "Das Spiel läuft, " + playerName + "! Ordne alle Aktivitäten den passenden Phasen zu.";
-        initDragAndDrop(1);
-        shuffleCards(1);
-      } else if (level === 2) {
-        document.getElementById('level2-panel').classList.remove('hidden');
-        document.getElementById('feedback-l2').textContent =
-          "Das Spiel läuft, " + playerName + "! Ordne alle Aktivitäten den Lesearten zu.";
-        initDragAndDrop(2);
-        shuffleCards(2);
-      }
-
-      // Timer
-      if (timerInterval) clearInterval(timerInterval);
-      updateTimer();
-      timerInterval = setInterval(updateTimer, 1000);
-    }
-
-    function updateTimer() {
-      if (!startTime || !currentLevel) return;
-      const now = Date.now();
-      const elapsed = Math.floor((now - startTime) / 1000);
-      const min = Math.floor(elapsed / 60);
-      const sec = elapsed % 60;
-      const timeStr = min + ":" + sec.toString().padStart(2, "0");
-      if (currentLevel === 1) {
-        document.getElementById('timer-l1').textContent = "Spielzeit: " + timeStr;
-      } else if (currentLevel === 2) {
-        document.getElementById('timer-l2').textContent = "Spielzeit: " + timeStr;
-      }
-    }
-
-    /* ========== DRAG & DROP ========== */
-    function initDragAndDrop(level) {
-      const selector = level === 1 ? '.task-card-l1' : '.task-card-l2';
-      const cards = document.querySelectorAll(selector);
-      cards.forEach(card => {
-        card.addEventListener('dragstart', onDragStart);
-        card.addEventListener('dragend', onDragEnd);
-      });
-    }
-
-    function onDragStart(e) {
-      e.dataTransfer.setData('text/plain', e.target.id);
-      setTimeout(() => { e.target.style.opacity = "0.6"; }, 0);
-    }
-
-    function onDragEnd(e) {
-      e.target.style.opacity = "1";
-    }
-
-    function allowDrop(e) {
+/* DRAG & DROP – Inseln */
+function initDropzones() {
+  document.querySelectorAll('.dropzone').forEach(zone => {
+    zone.addEventListener('dragover', e => {
       e.preventDefault();
-      e.currentTarget.classList.add('over');
-    }
-
-    function handleDragLeave(e) {
-      e.currentTarget.classList.remove('over');
-    }
-
-    function handleDrop(e) {
-      e.preventDefault();
-      const zone = e.currentTarget;
+      zone.classList.add('over');
+    });
+    zone.addEventListener('dragleave', () => {
       zone.classList.remove('over');
-
+    });
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
       const id = e.dataTransfer.getData('text/plain');
       const card = document.getElementById(id);
-      if (!card) return;
-
-      zone.appendChild(card);
-      card.classList.remove('correct', 'incorrect');
-    }
-
-    /* ========== KARTEN MISCHEN ========== */
-    function shuffleCards(level) {
-      const containerSelector = level === 1
-        ? '#level1-panel .tasks-container'
-        : '#level2-panel .tasks-container';
-      const container = document.querySelector(containerSelector);
-      const cardSelector = level === 1 ? '.task-card-l1' : '.task-card-l2';
-      const cards = Array.from(container.querySelectorAll(cardSelector));
-
-      for (let i = cards.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [cards[i], cards[j]] = [cards[j], cards[i]];
+      if (card) {
+        zone.appendChild(card);
+        card.classList.remove('correct','incorrect');
       }
-      cards.forEach(card => container.appendChild(card));
+      zone.classList.remove('over');
+    });
+  });
+}
+
+/* MISCHEN */
+function shuffle(n) {
+  const container = document.querySelector(
+    n === 1 ? "#level1 .tasks-container" : "#level2 .tasks-container"
+  );
+  const cards = Array.from(container.querySelectorAll(".task-card"));
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    container.appendChild(cards[j]);
+  }
+}
+
+/* AUSWERTUNG */
+function evaluate(n) {
+  const containerId = n === 1 ? 'level1' : 'level2';
+  const container = document.getElementById(containerId);
+  const cards = container.querySelectorAll('.task-card');
+
+  const feedbackEl = document.getElementById(n === 1 ? 'feedback1' : 'feedback2');
+  const resultEl   = document.getElementById(n === 1 ? 'result1'   : 'result2');
+
+  if (!cards.length) {
+    feedbackEl.textContent = "Keine Karten gefunden.";
+    return;
+  }
+
+  let correct = 0;
+  const total = cards.length;
+
+  cards.forEach(card => {
+    const group = card.dataset.group;
+    const zone  = card.closest('.dropzone');
+    const ok    = zone && zone.dataset.targetGroup === group;
+
+    card.classList.remove('correct','incorrect');
+    if (ok) {
+      card.classList.add('correct');
+      correct++;
+    } else {
+      card.classList.add('incorrect');
     }
+  });
 
-    /* ========== AUSWERTUNG ========== */
-    function showResults(level) {
-      if (!currentLevel || currentLevel !== level) {
-        const fbId = level === 1 ? 'feedback-l1' : 'feedback-l2';
-        document.getElementById(fbId).textContent =
-          "Dieses Level wurde noch nicht gestartet oder es ist ein anderes Level aktiv.";
-        return;
-      }
+  const percent = Math.round(correct / total * 100);
+  feedbackEl.textContent = "Richtig: grün, falsch: rot.";
+  let msg = `Du hast ${correct} von ${total} richtig (${percent} %). `;
+  msg += percent >= 90 ? "Super, Ziel erreicht! 🏴‍☠️" : "Ziel von 90 % noch nicht erreicht.";
+  resultEl.textContent = msg;
+}
+</script>
 
-      const cardSelector = level === 1 ? '.task-card-l1' : '.task-card-l2';
-      const cards = document.querySelectorAll(cardSelector);
-
-      let correct = 0;
-      const total = cards.length;
-
-      cards.forEach(card => {
-        const group = card.getAttribute('data-group');
-        const dz = card.closest('.dropzone');
-        const ok = dz && dz.getAttribute('data-target-group') === group;
-
-        if (ok) {
-          correct++;
-          card.classList.add('correct');
-          card.classList.remove('incorrect');
-        } else {
-          card.classList.add('incorrect');
-          card.classList.remove('correct');
-        }
-      });
-
-      const percent = Math.round((correct / total) * 100);
-      const elapsed = Math.floor((Date.now() - startTime) / 1000);
-      const min = Math.floor(elapsed / 60);
-      const sec = elapsed % 60;
-      const timeStr = min + ":" + sec.toString().padStart(2, "0");
-
-      const fbId = level === 1 ? 'feedback-l1' : 'feedback-l2';
-      const resId = level === 1 ? 'results-l1' : 'results-l2';
-
-      document.getElementById(fbId).textContent =
-        "Die korrekten und falschen Zuordnungen sind nun farblich markiert.";
-
-      let msg = "Du hast " + correct + " von " + total +
-                " Aktivitäten richtig zugeordnet (" + percent + " %). ";
-      msg += "Spielzeit: " + timeStr + ". ";
-
-      if (percent >= targetPercentage) {
-        msg += "Super, du hast das Ziel von " + targetPercentage +
-               " % erreicht oder übertroffen! 🏴‍☠️";
-      } else {
-        msg += "Das Ziel von " + targetPercentage +
-               " % ist noch nicht erreicht – schau dir die Phasen/Lesearten nochmals an.";
-      }
-
-      document.getElementById(resId).textContent = msg;
-    }
-  </script>
 </body>
 </html>
 ``
